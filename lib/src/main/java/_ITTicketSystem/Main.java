@@ -4,7 +4,6 @@
 package _ITTicketSystem;
 
 import com.mongodb.client.MongoClient;
-import com.mongodb.client.MongoClients;
 import com.mongodb.client.MongoDatabase;
 
 import _ITTicketSystem.config.MongoConfig;
@@ -15,13 +14,12 @@ import _ITTicketSystem.repository.MongoTicketRepository;
 import _ITTicketSystem.repository.MongoUserRepository;
 import _ITTicketSystem.repository.TicketRepository;
 import _ITTicketSystem.repository.UserRepository;
-import _ITTicketSystem.services.TicketIssuingService;
+import _ITTicketSystem.services.TicketService;
+import _ITTicketSystem.services.MetricsService;
 import _ITTicketSystem.services.TicketNoteService;
 import _ITTicketSystem.services.UserCreationService;
 
 import java.nio.file.Path;
-
-import org.bson.Document;
 
 
 public class Main{
@@ -43,19 +41,21 @@ public class Main{
 			
 		}
 		
-		
 		MongoUserRepository mur = new MongoUserRepository(db);
 		MongoTicketRepository mtr = new MongoTicketRepository(db,mur);
 		TicketRepository tr = new InMemoryTicketRepository();
 		UserRepository ur = new InMemoryUserRepository();
 		
-		TicketIssuingService tis = new TicketIssuingService(mtr);
+		TicketService tis = new TicketService(mtr);
+		MetricsService ms = new MetricsService();
 		TicketNoteService tns = new TicketNoteService(mtr);
 		UserCreationService ucs = new UserCreationService(mur);
+		
 
-		TerminalController tc = new TerminalController(tis,tns,ucs);
+		TerminalController tc = new TerminalController(tis,ms,tns,ucs);
 		
 		tc.showTitle();
+		tc.showWelcomeMessage();
 		tc.handleLogin();
 		while(tc.isRunning()) {
 			System.out.print("Enter a command:");

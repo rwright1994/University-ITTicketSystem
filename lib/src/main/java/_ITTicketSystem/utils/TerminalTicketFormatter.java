@@ -4,11 +4,15 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 import _ITTicketSystem.models.Ticket;
-import _ITTicketSystem.models.User;
 import _ITTicketSystem.services.TerminalPolicy;
 
 public class TerminalTicketFormatter implements TerminalFormatter<Ticket> {
 
+	public final TerminalPolicy terminalPolicy;
+	
+	public TerminalTicketFormatter(TerminalPolicy terminalPolicy) {
+		this.terminalPolicy = terminalPolicy;
+	}
 	
 	@Override
 	public String format(List<Ticket> tickets) {
@@ -28,6 +32,7 @@ public class TerminalTicketFormatter implements TerminalFormatter<Ticket> {
 	                ),
 	                ticket.getStatus()
 	        ));
+	    
 	    }
 	    output.append("+-----------+----------------------------------------------------+---------------------+--------------+\n");
 	    return output.toString();

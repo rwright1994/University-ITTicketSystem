@@ -4,7 +4,6 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
-import _ITTicketSystem.models.Technician;
 import _ITTicketSystem.models.Ticket;
 import _ITTicketSystem.models.TicketBuilder;
 import _ITTicketSystem.models.TicketCategory;
@@ -12,12 +11,12 @@ import _ITTicketSystem.models.TicketStatus;
 import _ITTicketSystem.models.User;
 import _ITTicketSystem.repository.TicketRepository;
 
-public class TicketIssuingService {
+public class TicketService {
 
 	private final TicketRepository repository;
 	private int nextId = 1;
 	
-	public TicketIssuingService(TicketRepository repository) {
+	public TicketService(TicketRepository repository) {
 		this.repository = repository;
 		if(repository.getNextTicketId() != 0) this.nextId = repository.getNextTicketId();
 	}
@@ -41,6 +40,15 @@ public class TicketIssuingService {
 		return repository.findAllTickets();
 	}
 	
+	public Optional<Ticket> findTicketById(String ticketId){
+		return repository.findTicketById(ticketId);
+	}
+	
+	public Optional<List<Ticket>> findTicketsByUserId(String id){
+		return repository.findAllByUserId(id);
+	}
+
+	
 	public void save(Ticket ticket) {
 		repository.save(ticket);
 	}
@@ -57,12 +65,16 @@ public class TicketIssuingService {
 	 
 	}
 	
-	public void assignTechnician(Technician technician) {
-		
+	public void recordFirstResponse(Ticket ticket) {
+		ticket.recordFirstResponse();
+		ticket.setStatus(TicketStatus.IN_PROGRSS);
+		this.update(ticket);
 	}
 	
-	public Optional<Ticket> findTicketById(String ticketId){
-		return repository.findTicketById(ticketId);
+	public void assignTechnician(Ticket ticket, String technicianID) {
+		ticket.setTechnician(technicianID);
+		this.update(ticket);
 	}
 	
 }
+

@@ -4,9 +4,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 import _ITTicketSystem.models.Note;
-import _ITTicketSystem.models.NoteVisibility;
-import _ITTicketSystem.services.UserTerminalPolicy;
-import _ITTicketSystem.services.TechnicianTerminalPolicy;
 import _ITTicketSystem.services.TerminalPolicy;
 
 
@@ -27,6 +24,8 @@ public class TerminalNoteFormatter implements TerminalFormatter<Note> {
 	@Override
     public String format(List<Note> notes) {
 
+		if(notes.size() == 0 || notes == null) return "No new notes have been added to the ticket yet.";
+		
         StringBuilder output = new StringBuilder();
         output.append("+-------------------------------------------------------------------------------+\n");
         output.append("	           		 TICKET NOTES\n");

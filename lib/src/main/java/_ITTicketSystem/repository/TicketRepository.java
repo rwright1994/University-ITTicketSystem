@@ -13,7 +13,7 @@ public interface TicketRepository {
 	
 	Optional<Ticket> findTicketById(String id);
 	
-	List<Ticket> findAllByUserId(String id);
+	Optional<List<Ticket>> findAllByUserId(String id);
 	
 	void findTicketAndUpdate(Ticket ticket);
 	

@@ -46,7 +46,7 @@ public class TicketNoteService {
      * @throws IllegalArgumentException if no ticket exists with the supplied ID.
      */
 	public void addNote(String ticketId, Note note) {
-		Optional<Ticket> ticket =ticketRepository.findTicketById(ticketId);
+		Optional<Ticket> ticket = ticketRepository.findTicketById(ticketId);
 
 		if (ticket.isEmpty())throw new IllegalArgumentException("Ticket not found");
 		ticketRepository.addNote(ticketId, note);
@@ -54,7 +54,6 @@ public class TicketNoteService {
 	
 	public void findAllNotes(String ticketId) {
 		Optional<Ticket> ticket = ticketRepository.findTicketById(ticketId);
-		
 
 	}
 	

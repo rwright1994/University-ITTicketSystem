@@ -96,14 +96,14 @@ public class Ticket {
 
 
     // -------------------------------------------------------------------------
-    // Lifecycle operations
+    // Life-cycle operations
     // -------------------------------------------------------------------------
 
     /**
      * Records the first response date and time for the ticket.
      *
      * <p>
-     * The timestamp is only recorded once. Subsequent calls will not
+     * The time stamp is only recorded once. Subsequent calls will not
      * overwrite the original first response date.
      * </p>
      */
@@ -166,7 +166,6 @@ public class Ticket {
         if (closeDate == null) {
             return null;
         }
-
         return Duration.between(submissionDate, closeDate);
     }
 
