@@ -11,7 +11,7 @@ public class Note {
 
     private final String noteId;
     private String content;
-    private final User user;
+    private final String userID;
     private final LocalDateTime postedDate;
     private final NoteVisibility visibility;
 
@@ -24,10 +24,10 @@ public class Note {
      * @param user       user who created the note
      * @param visibility visibility level of the note (INTERNAL or EXTERNAL)
      */
-    public Note(String noteId, String content, User user, NoteVisibility visibility) {
+    public Note(String noteId, String content, String userID, NoteVisibility visibility) {
         this.noteId = noteId;
         this.content = content;
-        this.user = user;
+        this.userID = userID;
         this.postedDate = LocalDateTime.now();
         this.visibility = visibility;
     }
@@ -69,12 +69,12 @@ public class Note {
     }
 
     /**
-     * Returns the user who created the note.
+     * Returns the userID of who created the note.
      *
-     * @return the note's author
+     * @return the note's userID
      */
-    public User getUser() {
-        return this.user;
+    public String getUserId() {
+        return this.userID;
     }
 
     /**
@@ -102,8 +102,7 @@ public class Note {
             Content:    %s
             --------------------------------------------------------------------------------
             """,
-            user == null ? "Unknown" :
-                user.getFirstName() + " " + user.getLastName(),
+            userID == null ? "Unknown" : userID,
             postedDate.format(
                 java.time.format.DateTimeFormatter.ofPattern("MMM dd, yyyy HH:mm")
             ),

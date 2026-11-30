@@ -6,7 +6,6 @@ import java.util.Optional;
 import _ITTicketSystem.models.Note;
 import _ITTicketSystem.models.NoteVisibility;
 import _ITTicketSystem.models.Ticket;
-import _ITTicketSystem.models.User;
 import _ITTicketSystem.repository.TicketRepository;
 
 /**
@@ -34,8 +33,8 @@ public class TicketNoteService {
      * @param visibility the visibility level assigned to the note.
      * @return the newly created Note.
      */
-    public Note create(String noteId, String content, User user, NoteVisibility visibility) {
-        return new Note(noteId, content, user, visibility);
+    public Note create(String noteId, String content, String userID, NoteVisibility visibility) {
+        return new Note(noteId, content, userID, visibility);
     }
 
     /**
@@ -47,14 +46,7 @@ public class TicketNoteService {
      */
 	public void addNote(String ticketId, Note note) {
 		Optional<Ticket> ticket = ticketRepository.findTicketById(ticketId);
-
 		if (ticket.isEmpty())throw new IllegalArgumentException("Ticket not found");
 		ticketRepository.addNote(ticketId, note);
 	}
-	
-	public void findAllNotes(String ticketId) {
-		Optional<Ticket> ticket = ticketRepository.findTicketById(ticketId);
-
-	}
-	
 }

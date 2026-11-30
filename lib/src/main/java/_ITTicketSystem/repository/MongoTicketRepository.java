@@ -222,7 +222,7 @@ public class MongoTicketRepository implements TicketRepository {
         if (notes != null) {
             for (Document note : notes) {
 
-                ticket.addNote(new Note(note.getString("noteId"), note.getString("content"), user, NoteVisibility.valueOf(note.getString("visibility"))));
+                ticket.addNote(new Note(note.getString("noteId"), note.getString("content"), user.getUserId(),NoteVisibility.valueOf(note.getString("visibility"))));
             }
         }
         return Optional.ofNullable(ticket);
@@ -320,7 +320,7 @@ public class MongoTicketRepository implements TicketRepository {
         Document noteDocument = new Document()
                 .append("noteId", note.getNoteId())
                 .append("content", note.getContent())
-                .append("userId", note.getUser().getUserId())
+                .append("userId", note.getUserId())
                 .append("postedDate", note.getPostedDate())
                 .append("visibility", note.getNoteVisiblity().toString());
 
@@ -364,8 +364,7 @@ public class MongoTicketRepository implements TicketRepository {
         if (lastTicket == null) {
             nextId = 0;
         } else {
-            nextId = Integer.parseInt(
-                    lastTicket.getString("ticketId")) + 1;
+            nextId = Integer.parseInt(lastTicket.getString("ticketId")) + 1;
         }
 
         return nextId;
@@ -402,7 +401,7 @@ public class MongoTicketRepository implements TicketRepository {
     private List<Note> convertToNotes(Document document) {
         List<Note> notes = new ArrayList<>();
 
-        List<Document> noteDocuments =document.getList("notes", Document.class);
+        List<Document> noteDocuments = document.getList("notes", Document.class);
 
         if (noteDocuments == null) {
             return notes;
@@ -415,7 +414,7 @@ public class MongoTicketRepository implements TicketRepository {
             Note note = new Note(
                 noteDocument.getString("noteId"),
                 noteDocument.getString("content"),
-                user,
+                user.getUserId(),
                 NoteVisibility.valueOf(noteDocument.getString("visibility"))
             );
 
@@ -444,7 +443,7 @@ public class MongoTicketRepository implements TicketRepository {
             Document noteDocument = new Document()
                 .append("noteId", note.getNoteId())
                 .append("content", note.getContent())
-                .append("userId", note.getUser().getUserId())
+                .append("userId", note.getUserId())
                 .append("postedDate", note.getPostedDate())
                 .append("visibility", note.getNoteVisiblity().name());
 

@@ -8,12 +8,8 @@ import com.mongodb.client.MongoDatabase;
 
 import _ITTicketSystem.config.MongoConfig;
 import _ITTicketSystem.controller.TerminalController;
-import _ITTicketSystem.repository.InMemoryTicketRepository;
-import _ITTicketSystem.repository.InMemoryUserRepository;
 import _ITTicketSystem.repository.MongoTicketRepository;
 import _ITTicketSystem.repository.MongoUserRepository;
-import _ITTicketSystem.repository.TicketRepository;
-import _ITTicketSystem.repository.UserRepository;
 import _ITTicketSystem.services.TicketService;
 import _ITTicketSystem.services.MetricsService;
 import _ITTicketSystem.services.TicketNoteService;
@@ -43,8 +39,6 @@ public class Main{
 		
 		MongoUserRepository mur = new MongoUserRepository(db);
 		MongoTicketRepository mtr = new MongoTicketRepository(db,mur);
-		TicketRepository tr = new InMemoryTicketRepository();
-		UserRepository ur = new InMemoryUserRepository();
 		
 		TicketService tis = new TicketService(mtr);
 		MetricsService ms = new MetricsService();
@@ -59,8 +53,11 @@ public class Main{
 		tc.handleLogin();
 		while(tc.isRunning()) {
 			System.out.print("Enter a command:");
+			System.out.print("\u001B[31m");
 			String input = tc.requestInput();
+			System.out.print("\u001B[0m");
 			tc.handleInput(input);
+			
 		}
 		
 		System.exit(0);
