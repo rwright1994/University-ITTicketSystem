@@ -38,7 +38,6 @@ import _ITTicketSystem.models.Ticket;
 import _ITTicketSystem.models.TicketBuilder;
 import _ITTicketSystem.models.TicketCategory;
 import _ITTicketSystem.models.TicketStatus;
-import _ITTicketSystem.models.User;
 
 /**
  * MongoDB implementation of the {@link TicketRepository} interface.
@@ -69,9 +68,6 @@ public class MongoTicketRepository implements TicketRepository {
     /** MongoDB collection containing ticket documents. */
     private final MongoCollection<Document> collection;
 
-    /** Repository responsible for retrieving user information. */
-    private final UserRepository userRepository;
-
     /** Stores the next available ticket identifier. */
     private int nextId;
 
@@ -93,18 +89,14 @@ public class MongoTicketRepository implements TicketRepository {
      * @param userRepository repository used to retrieve associated users
      */
     public MongoTicketRepository(
-            MongoDatabase database,
-            UserRepository userRepository) {
+            MongoDatabase database) {
 
         this.collection = database.getCollection("tickets");
 
         this.collection.createIndex(
                 Indexes.ascending("ticketId"),
-                new IndexOptions().unique(true));
-
-        this.userRepository = userRepository;
+                new IndexOptions().unique(true));																																																																																												
     }
-
 
     // -------------------------------------------------------------------------
     // Create operations
@@ -198,7 +190,7 @@ public class MongoTicketRepository implements TicketRepository {
 
         Document found = collection.find(eq("ticketId", id)).first();
 
-        User user = userRepository.findUserById(found.getString("userId")).orElse(null);
+//        User user = userRepository.findUserById(found.getString("userId")).orElse(null);
 
         LocalDateTime submissionDate =convertToLocalDateTime(found.getDate("submissionDate"));
         LocalDateTime firstResponseDate =convertToLocalDateTime(found.getDate("firstResponseDate"));
@@ -222,7 +214,7 @@ public class MongoTicketRepository implements TicketRepository {
         if (notes != null) {
             for (Document note : notes) {
 
-                ticket.addNote(new Note(note.getString("noteId"), note.getString("content"), user.getUserId(),NoteVisibility.valueOf(note.getString("visibility"))));
+                ticket.addNote(new Note(note.getString("noteId"), note.getString("content"), note.getString("userId"),NoteVisibility.valueOf(note.getString("visibility"))));
             }
         }
         return Optional.ofNullable(ticket);
@@ -409,12 +401,10 @@ public class MongoTicketRepository implements TicketRepository {
 
         for (Document noteDocument : noteDocuments) {
 
-            User user = userRepository.findUserById(noteDocument.getString("userId")).orElse(null);
-
             Note note = new Note(
                 noteDocument.getString("noteId"),
                 noteDocument.getString("content"),
-                user.getUserId(),
+                noteDocument.getString("noteId"),
                 NoteVisibility.valueOf(noteDocument.getString("visibility"))
             );
 

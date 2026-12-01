@@ -38,7 +38,7 @@ public class Main{
 		}
 		
 		MongoUserRepository mur = new MongoUserRepository(db);
-		MongoTicketRepository mtr = new MongoTicketRepository(db,mur);
+		MongoTicketRepository mtr = new MongoTicketRepository(db);
 		
 		TicketService tis = new TicketService(mtr);
 		MetricsService ms = new MetricsService();
