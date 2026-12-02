@@ -9,11 +9,11 @@ import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import _ITTicketSystem.models.Ticket;
-import _ITTicketSystem.models.TicketBuilder;
-import _ITTicketSystem.models.TicketCategory;
-import _ITTicketSystem.models.TicketStatus;
-import _ITTicketSystem.repository.InMemoryTicketRepository;
+import universityTicketeer.models.Ticket;
+import universityTicketeer.models.TicketBuilder;
+import universityTicketeer.models.TicketCategory;
+import universityTicketeer.models.TicketStatus;
+import universityTicketeer.repository.InMemoryTicketRepository;
 
 class InMemoryTicketRepositoryTest {
 
