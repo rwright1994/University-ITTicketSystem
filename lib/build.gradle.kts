@@ -8,8 +8,8 @@
 plugins {
     // Apply the java-library plugin for API and implementation separation.
     id("java")
-    id("org.springframework.boot") version "3.3.4"
-    id("io.spring.dependency-management") version "1.1.6"
+    id("maven-publish")
+    
 }
 
 group = "com.example"
@@ -26,10 +26,7 @@ dependencies {
 	
 	implementation(platform("org.mongodb:mongodb-driver-bom:5.13.0"))
     implementation("org.mongodb:mongodb-driver-sync")
-    
-    implementation("org.slf4j:slf4j-api:2.0.17")
-    runtimeOnly("ch.qos.logback:logback-classic:1.5.18")
-	
+   
     // Use JUnit Jupiter for testing.
     testImplementation(libs.junit.jupiter)
     testImplementation("org.junit.jupiter:junit-jupiter")
@@ -45,6 +42,18 @@ java {
     toolchain {
         // Fixed: Use standard .set() provider syntax required by Kotlin DSL
         languageVersion.set(JavaLanguageVersion.of(21))
+    }
+}
+
+tasks.withType<Test>().configureEach {
+    useJUnitPlatform()
+}
+
+publishing {
+    publications {
+        create<MavenPublication>("maven") {
+            from(components["java"])
+        }
     }
 }
 
