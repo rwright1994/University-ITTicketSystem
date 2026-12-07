@@ -4,6 +4,7 @@ Java Version: JDK 21
 Build System: Gradle (Kotlin DSL)
 Database: MongoDB
 Github: https://github.com/rwright1994/University-ITTicketSystem
+Video URL: https://www.youtube.com/watch?v=Npx3Feczj2k
 Project Description
 
 The University Ticketeer is a Java-based, console application designed to provide a centralized IT support ticketing system for university students, employees, and IT support technicians.
