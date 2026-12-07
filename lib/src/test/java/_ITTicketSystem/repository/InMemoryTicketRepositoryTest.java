@@ -1,5 +1,5 @@
 
-package _ITTicketSystem.repository.repository;
+package _ITTicketSystem.repository;
 
 import static org.junit.jupiter.api.Assertions.*;
 

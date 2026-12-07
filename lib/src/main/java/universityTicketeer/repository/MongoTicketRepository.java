@@ -92,7 +92,6 @@ public class MongoTicketRepository implements TicketRepository {
             MongoDatabase database) {
 
         this.collection = database.getCollection("tickets");
-
         this.collection.createIndex(
                 Indexes.ascending("ticketId"),
                 new IndexOptions().unique(true));																																																																																												
@@ -122,7 +121,7 @@ public class MongoTicketRepository implements TicketRepository {
                 .append("title", ticket.getTitle())
                 .append("description", ticket.getDescription())
                 .append("ticketCategory", ticket.getCategory())
-                .append("submissionDate", ticket.getSubmissionDate())
+                .append("submissionDate", convertToDate(ticket.getSubmissionDate()))
                 .append("firstResponseDate", ticket.getFirstResponseDate())
                 .append("closeDate", null)
                 .append("status", ticket.getStatus())
@@ -190,11 +189,9 @@ public class MongoTicketRepository implements TicketRepository {
 
         Document found = collection.find(eq("ticketId", id)).first();
 
-//        User user = userRepository.findUserById(found.getString("userId")).orElse(null);
-
-        LocalDateTime submissionDate =convertToLocalDateTime(found.getDate("submissionDate"));
-        LocalDateTime firstResponseDate =convertToLocalDateTime(found.getDate("firstResponseDate"));
-        LocalDateTime closeDate =convertToLocalDateTime(found.getDate("closeDate"));
+        LocalDateTime submissionDate = convertToLocalDateTime(found.getDate("submissionDate"));
+        LocalDateTime firstResponseDate = convertToLocalDateTime(found.getDate("firstResponseDate"));
+        LocalDateTime closeDate = convertToLocalDateTime(found.getDate("closeDate"));
 
         Ticket ticket = new TicketBuilder()
                 .ticketID(found.getString("ticketId"))
@@ -281,9 +278,9 @@ public class MongoTicketRepository implements TicketRepository {
                 .append("title", ticket.getTitle())
                 .append("description", ticket.getDescription())
                 .append("ticketCategory", ticket.getCategory())
-                .append("submissionDate", ticket.getSubmissionDate())
-                .append("firstResponseDate", ticket.getFirstResponseDate())
-                .append("closeDate", ticket.getCloseDate())
+                .append("submissionDate", convertToDate(ticket.getSubmissionDate()))
+                .append("firstResponseDate", convertToDate(ticket.getFirstResponseDate()))
+                .append("closeDate", convertToDate(ticket.getCloseDate()))
                 .append("status", ticket.getStatus())
                 .append("technician", ticket.getTechnicianID())
                 .append("userId", ticket.getUserID())
@@ -313,7 +310,7 @@ public class MongoTicketRepository implements TicketRepository {
                 .append("noteId", note.getNoteId())
                 .append("content", note.getContent())
                 .append("userId", note.getUserId())
-                .append("postedDate", note.getPostedDate())
+                .append("postedDate", convertToDate(note.getPostedDate()))
                 .append("visibility", note.getNoteVisiblity().toString());
 
         collection.updateOne(
@@ -378,7 +375,16 @@ public class MongoTicketRepository implements TicketRepository {
         return submission;
     }
     
+    private Date convertToDate(LocalDateTime dateTime) {
+
+        if (dateTime == null) return null;
+
+        return Date.from(
+            dateTime.atZone(ZoneId.systemDefault()).toInstant()
+        );
+    }
     
+
     /**
      * Converts the notes stored in a MongoDB ticket document into a list
      * of Note objects.
@@ -434,7 +440,7 @@ public class MongoTicketRepository implements TicketRepository {
                 .append("noteId", note.getNoteId())
                 .append("content", note.getContent())
                 .append("userId", note.getUserId())
-                .append("postedDate", note.getPostedDate())
+                .append("postedDate", convertToDate(note.getPostedDate()))
                 .append("visibility", note.getNoteVisiblity().name());
 
             noteDocuments.add(noteDocument);

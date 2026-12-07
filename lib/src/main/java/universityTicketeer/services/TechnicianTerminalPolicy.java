@@ -34,6 +34,7 @@ public class TechnicianTerminalPolicy implements TerminalPolicy {
         System.out.println("  create-account - Register a new user.");
         System.out.println("  submit-ticket  - Submit a new ticket.");
         System.out.println("  close-ticket   - Close a ticket by ID.");
+        System.out.println("  add-note       - add a note to a ticket by its ID.");
         System.out.println("  find           - Find a ticket or user.");
         System.out.println("  metrics        - look at metric data.");
         System.out.println("  help           - Show available commands.");

@@ -3,6 +3,7 @@ package universityTicketeer.models;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -109,7 +110,7 @@ public class Ticket {
      */
     public void recordFirstResponse() {
         if (this.firstResponseDate == null) {
-            this.firstResponseDate = LocalDateTime.now();
+            this.firstResponseDate = LocalDateTime.now(ZoneId.systemDefault());
         }
     }
 
@@ -122,7 +123,7 @@ public class Ticket {
      */
     public void closeTicket() {
         if (this.status != TicketStatus.CLOSED) {
-            this.closeDate = LocalDateTime.now();
+            this.closeDate = LocalDateTime.now(ZoneId.systemDefault());
             this.status = TicketStatus.CLOSED;
         }
     }

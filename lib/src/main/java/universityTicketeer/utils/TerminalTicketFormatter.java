@@ -60,9 +60,7 @@ public class TerminalTicketFormatter implements TerminalFormatter<Ticket> {
             output.append(String.format(format,
                     ticket.getTicketID(),
                     ticket.getTitle().substring(0, Math.min(ticket.getTitle().length(), 50)),
-                    ticket.getSubmissionDate().format(
-                            DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")
-                    ),
+                    ticket.getSubmissionDate().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")),
                     ticket.getStatus()
             ));
 

@@ -1,6 +1,7 @@
 package universityTicketeer.services;
 
 import java.time.Duration;
+import java.time.ZoneId;
 import java.util.List;
 
 import universityTicketeer.models.Ticket;
@@ -31,9 +32,15 @@ public class MetricsService {
 
         Duration total = Duration.ZERO;
         int count = 0;
+        
+
 
         for (Ticket ticket : tickets) {
+            System.out.println("Submission: " + ticket.getSubmissionDate());
+            System.out.println("First Response: " + ticket.getFirstResponseDate());
+            System.out.println("Close Date: " + ticket.getCloseDate());
 
+            System.out.println("System Zone: " + ZoneId.systemDefault());
             Duration responseTime = ticket.getFirstResponseTime();
 
             if (responseTime != null) {

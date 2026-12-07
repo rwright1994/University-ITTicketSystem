@@ -70,7 +70,7 @@ public class TerminalView {
     // Constructor
 
     /**
-     * Constructs the terminal controller with the required services.
+     * Constructs the terminal view with the required services.
      *
      * Initializes the available commands and sets the application
      * running state to true.
@@ -140,6 +140,7 @@ public class TerminalView {
         System.out.println("Welcome to the University Ticketeer. A fast an easy way to submit technology issues to university IT technicians!");
         setTextColor(ANSI_YELLOW);
         System.out.println("Stop by the IT Service desk if you need immediate assistance!");
+        System.out.println("Type 'help' to list available commands.");
         resetTextColor();
     }
 

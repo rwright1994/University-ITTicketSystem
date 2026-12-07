@@ -1,6 +1,7 @@
 package universityTicketeer.services;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.Optional;
 
@@ -57,7 +58,7 @@ public class TicketService {
                 .description(description)
                 .category(category)
                 .status(TicketStatus.NEW)
-                .submissionDate(LocalDateTime.now())
+                .submissionDate(LocalDateTime.now(ZoneId.systemDefault()))
                 .userID(userID)
                 .build();
 

@@ -1,5 +1,5 @@
 
-package _ITTicketSystem.repository.services;
+package _ITTicketSystem.services;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -9,6 +9,8 @@ import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import universityTicketeer.models.Note;
+import universityTicketeer.models.NoteVisibility;
 import universityTicketeer.models.Ticket;
 import universityTicketeer.models.TicketCategory;
 import universityTicketeer.models.TicketStatus;
@@ -153,5 +155,64 @@ class TicketServiceTest {
         ticketService.save(second);
 
         assertEquals(2, ticketService.findAllTickets().size());
+    }
+    
+    @Test
+    void studentsShouldOnlySeeExternalNotes() {
+
+        Note internalNote = new Note(
+                "1",
+                "Internal troubleshooting information",
+                "300000000",
+                NoteVisibility.INTERNAL
+        );
+
+        Note externalNote = new Note(
+                "2",
+                "We are investigating your issue.",
+                "300000000",
+                NoteVisibility.EXTERNAL
+        );
+
+        List<Note> notes = List.of(internalNote, externalNote);
+
+        List<Note> visibleNotes = notes.stream()
+                .filter(note -> note.getNoteVisiblity() == NoteVisibility.EXTERNAL)
+                .toList();
+
+        assertEquals(1, visibleNotes.size());
+        assertEquals("2", visibleNotes.get(0).getNoteId());
+        assertEquals(NoteVisibility.EXTERNAL,
+                visibleNotes.get(0).getNoteVisiblity());
+    }
+    
+    @Test
+    void techniciansShouldSeeInternalAndExternalNotes() {
+
+        Note internalNote = new Note(
+                "1",
+                "Internal troubleshooting information",
+                "300000000",
+                NoteVisibility.INTERNAL
+        );
+
+        Note externalNote = new Note(
+                "2",
+                "We are investigating your issue.",
+                "300000000",
+                NoteVisibility.EXTERNAL
+        );
+
+        List<Note> notes = List.of(internalNote, externalNote);
+
+        assertEquals(2, notes.size());
+
+        assertTrue(notes.stream().anyMatch(
+                note -> note.getNoteVisiblity() == NoteVisibility.INTERNAL
+        ));
+
+        assertTrue(notes.stream().anyMatch(
+                note -> note.getNoteVisiblity() == NoteVisibility.EXTERNAL
+        ));
     }
 }

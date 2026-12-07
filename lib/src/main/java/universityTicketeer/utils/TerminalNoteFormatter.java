@@ -4,6 +4,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 import universityTicketeer.models.Note;
+import universityTicketeer.models.NoteVisibility;
 import universityTicketeer.services.TerminalPolicy;
 
 /**
@@ -66,38 +67,24 @@ public class TerminalNoteFormatter implements TerminalFormatter<Note> {
         output.append("                       TICKET NOTES\n");
         output.append("+-------------------------------------------------------------------------------+\n");
 
-        for (Note note : notes) {
-
-            if (tp.canViewInternalNote()) {
-
+        for (Note note : notes) { 
+        	if( (note.getNoteVisiblity() == NoteVisibility.EXTERNAL) || (note.getNoteVisiblity() == NoteVisibility.INTERNAL && tp.canViewInternalNote())) {
                 output.append("+-------------------------------------------------------------------------------+\n");
-
-                output.append(String.format("| Posted By:  %s%n",
-                        note.getUserId() == null ? "Unknown" : note.getUserId()));
-
-                output.append(String.format("| Date:       %s%n",
-                        note.getPostedDate().format(DateTimeFormatter.ofPattern("MMM dd, yyyy HH:mm"))));
+                output.append(String.format("| Posted By:  %s%n",note.getUserId() == null ? "Unknown" : note.getUserId()));
+                output.append(String.format("| Date:       %s%n",note.getPostedDate().format(DateTimeFormatter.ofPattern("MMM dd, yyyy HH:mm"))));
 
                 String content = note.getContent();
                 int contentWidth = 64;
-
                 for (int i = 0; i < content.length(); i += contentWidth) {
 
                     int end = Math.min(i + contentWidth, content.length());
 
                     output.append(i == 0 ? "| Content:    " : "|             ");
                     output.append(content, i, end).append("\n");
-
                 }
-
                 output.append("+-------------------------------------------------------------------------------+\n");
-
-            }
-
+        	}	
         }
-
         return output.toString();
-
     }
-
 }

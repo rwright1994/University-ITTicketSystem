@@ -10,7 +10,6 @@ The University Ticketeer is a Java-based, console application designed to provid
 Users can submit and manage IT support tickets, communicate through ticket notes, and monitor ticket statuses. The application also provides IT support technicians with ticket management 
 functionality and service metrics to meet business needs.
 
-
 Build and Dependency Instructions
 
 The application uses Gradle as its build system and Maven Central as its dependency repository.
@@ -25,6 +24,8 @@ Dependencies are managed through the project's build.gradle.kts file. Included i
 
 Building the Application
 
+First create the 'mongodb.properties' file in /lib and add the connection string information, save it and then proceed to building the application.
+
 1. Clone the Git repository.
 2. Open the project in Eclipse or another Java-compatible IDE.
 3. Ensure JDK 21 is configured as the project's JDK.
@@ -33,6 +34,7 @@ Building the Application
 Alternatively, build the application using the Gradle wrapper:
 
 - ./gradlew build
+- ./gradlew run
 
 Or, on Windows:
 
@@ -47,7 +49,6 @@ Running the Application
 
 Alternatively, use Gradle to run the application if the project has the appropriate application configuration:
 
-./gradlew run
 
 Running Automated Tests
 
